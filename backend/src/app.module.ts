@@ -10,6 +10,7 @@ import { UserModule } from './user/user.module';
 import { JwtModule } from "@nestjs/jwt";
 import { ConfigService } from '@nestjs/config';
 import { RefreshTokenService } from './refresh-token/refresh-token.service';
+import { ConnectionService } from './connection/connection.service';
 
 
 @Module({
@@ -34,6 +35,6 @@ import { RefreshTokenService } from './refresh-token/refresh-token.service';
         signOptions: { expiresIn: "1h" },
       }),],
   controllers: [AppController],
-  providers: [AppService, RefreshTokenService],
+  providers: [AppService, RefreshTokenService, ConnectionService],
 })
 export class AppModule {}

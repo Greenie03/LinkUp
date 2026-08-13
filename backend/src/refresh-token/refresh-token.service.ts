@@ -30,11 +30,11 @@ export class RefreshTokenService {
 
     async store(id: string, refreshToken: string, expiresAt: Date) {
         const result = await this.neo4jService.write(
-            "MATCH (u:User) WHERE elementId(u)=$id MERGE (t:RefreshToken)-[:belongs_to]->(u) SET t.token=$token, t.expiresAt=$expiresAt RETURN t.token AS token, t.expiresAt AS expiresAt;", 
+            "MATCH (u:User) WHERE elementId(u)=$id MERGE (t:RefreshToken)-[:belongs_to]->(u) SET t.token=$token, t.createdAt=datetime(), t.expiresAt=datetime($expiresAt) RETURN t.token AS token, t.createdAt AS createdAt, t.expiresAt AS expiresAt;", 
             {
                 "id": id,
                 "token": refreshToken,
-                "expiresAt": expiresAt.toDateString()
+                "expiresAt": expiresAt.toISOString()
             }
         )
         if (result.records.length > 0){

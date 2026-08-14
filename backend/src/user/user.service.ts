@@ -79,7 +79,7 @@ export class UserService {
     }
 
     async getAllUsers(): Promise<User[]> {
-        const result = await this.neo4jService.read("MATCH (n:User) RETURN elementId(n) AS id, n.name, n.email LIMIT 25;", {})
+        const result = await this.neo4jService.read("MATCH (n:User) RETURN elementId(n) AS id, n.name AS name, n.email AS email LIMIT 25;", {})
         const users = result.records.map(record => {
             return this.mapUser(record)
         })

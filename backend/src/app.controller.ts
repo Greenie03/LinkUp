@@ -8,6 +8,7 @@ import { AuthGuard } from '@nestjs/passport';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { ConnectionService } from './connection/connection.service';
 import { ConnectionRequestDto } from './dto/connection-request.dto';
+import { ConnectionUpdateDto } from './dto/connection-update.dto';
 
 @Controller()
 export class AppController {
@@ -64,10 +65,28 @@ export class AppController {
   }
 
   @UseGuards(AuthGuard("jwt"))
-  @Post("connection_request")
+  @Post("connections")
   async connection_request(@Request() req, @Body() body: ConnectionRequestDto){
     const res = await this.connectionService.connectionRequest(req.user.userId, body.receiverId)
     return res
+  }
+
+  @Get("users/:id/connections")
+  async get_connections(@Param('id') id: string) {
+    const res = await this.connectionService.getUserConnection(id)
+    return res
+  }
+
+  @UseGuards(AuthGuard("jwt"))
+  @Patch("me/connections/:id")
+  async update_connection(@Request() req, @Param('id') id: string, @Body() body: ConnectionUpdateDto) {
+    this.connectionService.updateConnectionStatus(req.user.userId, id, body.status)
+  }
+
+  @UseGuards(AuthGuard("jwt"))
+  @Delete("me/connections/:id")
+  async delete_connection(@Request() req, @Param('id') id: string) {
+    this.connectionService.deleteConnection(req.user.userId, id);
   }
 
 }

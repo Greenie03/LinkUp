@@ -64,6 +64,12 @@ export class AppController {
     return res
   }
 
+  @Get("connections")
+  async get_all_connections(){
+    const res = await this.connectionService.getAllConnections()
+    return res
+  }
+
   @UseGuards(AuthGuard("jwt"))
   @Post("connections")
   async connection_request(@Request() req, @Body() body: ConnectionRequestDto){
@@ -71,9 +77,15 @@ export class AppController {
     return res
   }
 
+  @Get("connections/:id")
+  async get_connection(@Param('id') id: string){
+    const res = await this.connectionService.getConnection(id)
+    return res
+  }
+
   @Get("users/:id/connections")
   async get_connections(@Param('id') id: string) {
-    const res = await this.connectionService.getUserConnection(id)
+    const res = await this.connectionService.getUserConnections(id)
     return res
   }
 

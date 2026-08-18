@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { Neo4jService } from 'src/neo4j/neo4j.service';
 import { UserService } from 'src/user/user.service';
+import { ConflictException, InternalServerErrorException, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class ConnectionService {
@@ -13,7 +14,7 @@ export class ConnectionService {
     async connectionRequest(sender_id: string, receiver_id: string){
         //Verifier que les deux utilisateurs existent
 
-        const result = await this.neo4jService.write(
+        await this.neo4jService.write(
             "MATCH (sender:User) "+
             "WHERE elementId(sender)=$sender_id "+
             "MATCH (receiver:User) " + 
@@ -26,8 +27,49 @@ export class ConnectionService {
             })
     }
 
+    async getConnection(id: string){
+        const result = await this.neo4jService.read(
+            "MATCH (sender:User)-[c:connection]-(receiver:User) " +
+            "WHERE elementId(c)=$id" +
+            "RETURN elementId(sender) AS sender_id, elementId(receiver) AS receiver_id, c.status AS status, c.created_at AS created_at;"
+        , {"id": id})
+
+        const record = result.records[0];
+        
+        if (!record) {
+            throw new NotFoundException(`User with ID ${id} not found`);
+        }
+
+
+        return {
+            "sender": record.get('sender_id'),
+            "receiver": record.get('receiver_id'),
+            "status": record.get('status'),
+            "created_at": record.get('created_at'),
+        }
+    }
+
+    async getAllConnections(){
+        const result = await this.neo4jService.read(
+            "MATCH (sender:User)-[c:connection]-(receiver:User) " +
+            "WHERE c.status=2 " +
+            "RETURN elementId(sender) AS sender_id, elementId(receiver) AS receiver_id, c.status AS status, c.created_at AS created_at;"
+        , {})
+
+        const connections = result.records.map(record => {
+            return {
+                "sender": record.get('sender_id'),
+                "receiver": record.get('receiver_id'),
+                "status": record.get('status'),
+                "created_at": record.get('created_at'),
+            }
+        })
+
+        return connections
+    }
+
     //Returns user's connections from the user ID
-    async getUserConnection(id: string){
+    async getUserConnections(id: string){
         const result = await this.neo4jService.read(
             "MATCH (user:User) " +
             "WHERE elementId(user)=$id " +

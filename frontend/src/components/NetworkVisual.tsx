@@ -55,12 +55,11 @@ const Dot: React.FC<{ fromX: number; fromY: number; toX: number; toY: number; de
 };
 
 export const NetworkVisual: React.FC<NetworkVisualProps> = ({ size = 'md' }) => {
-  const dim = { sm: { w: 220, h: 220 }, md: { w: 280, h: 280 }, lg: { w: 320, h: 320 } }[size];
+  const dim = { sm: { w: 160, h: 160 }, md: { w: 190, h: 190 }, lg: { w: 220, h: 220 } }[size];
 
   return (
-    <View className="items-center justify-center my-4">
+    <View className="items-center justify-center my-1">
       <Svg width={dim.w} height={dim.h} viewBox="0 0 200 200">
-
         {/* Lignes */}
         {SATELLITES.map((s, i) => (
           <Line key={i} x1={CENTER.x} y1={CENTER.y} x2={s.x} y2={s.y} stroke="#3f3f46" strokeWidth="1.5" />
@@ -75,10 +74,10 @@ export const NetworkVisual: React.FC<NetworkVisualProps> = ({ size = 'md' }) => 
           <Circle key={i} cx={s.x} cy={s.y} r={s.r} fill="#d946ef" />
         ))}
 
-        {/* Centre – flat, pas de gradient */}
+        {/* Centre – flat */}
         <Circle cx={CENTER.x} cy={CENTER.y} r={CENTER_R} fill="#d946ef" stroke="#a1a1aa" strokeWidth="1.5" />
 
-        {/* Points blancs : bord du centre → bord du satellite */}
+        {/* Points blancs */}
         {SATELLITES.map((s, i) => {
           const from = edgePoint(CENTER.x, CENTER.y, CENTER_R, s.x, s.y);
           const to = edgePoint(s.x, s.y, s.r, CENTER.x, CENTER.y);

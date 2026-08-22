@@ -18,30 +18,30 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({ onNavigate }) => {
         }}
         showsVerticalScrollIndicator={false}
       >
-        <View className="flex-1 w-full max-w-md mx-auto px-6 py-6 justify-between">
+        <View className="flex-1 w-full max-w-md mx-auto px-6 py-4 justify-between">
           {/* Header & Brand */}
-          <View className="items-center mt-2">
+          <View className="items-center mt-1">
             <Text className="text-3xl font-extrabold text-white tracking-tight">
               link<Text className="text-neon-fuchsia">Up!</Text>
             </Text>
-            <View className="bg-[#121212] border border-[#262626] px-3 py-1 rounded-full mt-2">
+            <View className="bg-[#121212] border border-[#262626] px-3 py-0.5 rounded-full mt-1.5">
               <Text className="text-zinc-400 text-[11px] font-medium tracking-wide">
                 L'écosystème créatif libre
               </Text>
             </View>
           </View>
 
-          {/* Visual Graph + Pitch */}
-          <View className="items-center my-4">
-            <NetworkVisual size="lg" />
+          {/* Visual Graph + Pitch compact */}
+          <View className="items-center my-1">
+            <NetworkVisual size="md" />
 
-            <Text className="text-zinc-400 text-center text-[14px] leading-5 mt-4 px-2 font-normal">
+            <Text className="text-zinc-400 text-center text-[13px] leading-5 mt-2 px-2 font-normal">
               La plateforme dédiée aux <Text className="text-white font-medium">Artistes</Text>, <Text className="text-white font-medium">Beatmakers</Text>, <Text className="text-white font-medium">Rappeurs</Text> et <Text className="text-white font-medium">DA</Text> pour créer des synergies sans intermédiaire.
             </Text>
           </View>
 
-          {/* Action Buttons */}
-          <View className="gap-2.5 mb-2">
+          {/* Action Buttons bien visibles */}
+          <View className="gap-2 mt-2 mb-2">
             <Button
               title="Créer un compte"
               onPress={() => onNavigate('register')}
